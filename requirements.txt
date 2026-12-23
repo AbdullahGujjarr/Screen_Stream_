@@ -1,0 +1,9 @@
+mss
+soundcard
+keyboard
+imageio-ffmpeg
+opencv-python-headless
+numpy
+dxcam
+comtypes
+pillow

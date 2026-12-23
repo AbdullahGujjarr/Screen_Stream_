@@ -1,0 +1,13 @@
+# personal data - never upload
+recordings/
+screenshots/
+settings.json
+app.log
+
+# build output
+.build-venv/
+build/
+dist/
+assets/
+__pycache__/
+*.pyc

@@ -1,0 +1,55 @@
+# Screen Recorder
+
+A simple, free screen recorder for Windows: full screen or a selected area, microphone + computer sound, webcam bubble, mouse-click highlights, screenshots and global hotkeys.
+
+## Download & install
+
+1. Open the **[Releases](../../releases/latest)** page and download `ScreenRecorder-Setup-x.y.z.exe`.
+2. Double-click it and follow the steps. No administrator password is needed.
+3. Start **Screen Recorder** from the Start menu or the desktop icon.
+
+> **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen may warn about it the first time.
+> Click **More info → Run anyway**.
+
+**Requirements:** Windows 10 or 11, 64-bit. Nothing else to install: everything (including ffmpeg) is built in.
+
+## Where are my files?
+
+| What | Folder |
+|---|---|
+| Videos | `Videos\Screen Recorder` |
+| Screenshots | `Pictures\Screen Recorder` |
+| Settings | `%APPDATA%\Screen Recorder` |
+
+Uninstalling (Settings → Apps) never deletes your videos or screenshots.
+
+## Hotkeys (work while the app is in the background)
+
+| Key | Action |
+|---|---|
+| F9 | Start / stop recording |
+| F10 | Pause / resume |
+| F8 | Camera on / off |
+| F7 | Mute / unmute mic |
+| F6 | Screenshot |
+
+Also Ctrl+Alt + R (start), P (pause), S (stop), C (camera), M (mic), X (screenshot).
+
+## Build the installer yourself
+
+Needs Python 3.10+ (64-bit) and [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1 -Version 1.0.0
+```
+
+The installer appears in `dist\`. To check a build on any PC: `ScreenRecorder.exe --selftest C:\temp\test` records 3 seconds and writes `selftest.json`.
+
+Pushing a tag such as `v1.0.1` to GitHub builds the installer automatically and attaches it to a new Release.
+
+## Run from source
+
+```powershell
+pip install -r requirements.txt
+python app.py
+```
