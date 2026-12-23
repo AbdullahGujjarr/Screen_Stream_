@@ -1,4 +1,11 @@
 # Push a tag like v1.0.1 and GitHub builds the installer and attaches it to a Release.
+# Code signing (SignPath Foundation) switches on automatically once these exist in
+# Settings > Secrets and variables > Actions:
+#   secret   SIGNPATH_API_TOKEN
+#   variable SIGNPATH_ORGANIZATION_ID
+#   variable SIGNPATH_PROJECT_SLUG          (e.g. Screen_Stream_)
+#   variable SIGNPATH_SIGNING_POLICY_SLUG   (e.g. release-signing)
+# Until then releases are published unsigned, exactly as before.
 name: Build installer
 
 on:
@@ -8,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   build:
@@ -29,14 +37,40 @@ jobs:
           $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "1.0.0" }
           .\build.ps1 -Version $v
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload unsigned installer
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
         with:
-          name: installer
+          name: installer-unsigned
           path: dist/*.exe
+
+      - name: Sign installer (SignPath)
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600   # time for you to approve the request
+          output-artifact-directory: signed
+
+      - name: Choose files to publish
+        id: pick
+        shell: pwsh
+        run: |
+          $dir = if (Test-Path signed/*.exe) { "signed" } else { "dist" }
+          "files=$dir/*.exe" >> $env:GITHUB_OUTPUT
 
       - name: Publish release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.exe
+          files: ${{ steps.pick.outputs.files }}
           generate_release_notes: true
+          body: |
+            **Download:** the `ScreenRecorder-Setup-….exe` file below, then double-click it to install (Windows 10/11, 64-bit).
+
+            [Code signing policy](https://github.com/${{ github.repository }}#code-signing-policy) · [Privacy policy](https://github.com/${{ github.repository }}#privacy-policy)

@@ -47,6 +47,27 @@ The installer appears in `dist\`. To check a build on any PC: `ScreenRecorder.ex
 
 Pushing a tag such as `v1.0.1` to GitHub builds the installer automatically and attaches it to a new Release.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Only installers built by this repository's [GitHub Actions workflow](.github/workflows/release.yml) from the public source code are signed, and each release is approved by hand before signing.
+
+Team roles:
+
+- Committers and reviewers: [AbdullahGujjarr](https://github.com/AbdullahGujjarr)
+- Approvers: [AbdullahGujjarr](https://github.com/AbdullahGujjarr)
+
+## Privacy policy
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+Screen Recorder works fully offline. Recordings, screenshots and settings stay on your computer.
+
+## License
+
+[MIT](LICENSE)
+
 ## Run from source
 
 ```powershell
