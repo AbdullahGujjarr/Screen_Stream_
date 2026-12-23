@@ -8,8 +8,8 @@ A simple, free screen recorder for Windows: full screen or a selected area, micr
 2. Double-click it and follow the steps. No administrator password is needed.
 3. Start **Screen Recorder** from the Start menu or the desktop icon.
 
-> **"Windows protected your PC"?** The installer isn't code-signed yet, so Windows SmartScreen may warn about it the first time.
-> Click **More info → Run anyway**.
+> **"Windows protected your PC"?** Windows shows this for new programs it hasn't seen many people install yet.
+> Click **More info → Run anyway**. The app is open source: you can read every line of code in this repository.
 
 **Requirements:** Windows 10 or 11, 64-bit. Nothing else to install: everything (including ffmpeg) is built in.
 
